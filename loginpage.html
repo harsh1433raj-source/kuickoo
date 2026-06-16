@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUICKOO</title>
+<style>
+    /* ---------------- BASE ---------------- */
+    * { box-sizing: border-box; margin:0; padding:0; font-family: 'Poppins', sans-serif; }
+    body {
+    background-image: url("pexels-ella-olsson-572949-1640770.jpg");   /* ← yaha apni image ka naam likhna */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+   
+    .hidden { display: none; }
+    button { cursor: pointer; transition: 0.3s; }
+
+    /* ---------------- CONTAINER ---------------- */
+    .container {
+        display: flex; 
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px;
+        width: 100%;
+        max-width: 400px;
+        margin: auto;
+        
+        
+    }
+
+    .card {
+        background:color(srgb red green blue);
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        color: black;
+    }
+
+    /* ---------------- LOGO & INTRO ---------------- */
+    .logo { font-size: 48px; font-family: 'Cursive'; color: #8a2be2; margin-bottom: 15px; text-shadow: 0 0 6px #c34bff; }
+    .intro-img { width: 100px; margin: 20px auto; display: block; }
+    .tagline { font-size: 18px; color: #c34bff; margin-bottom: 20px; }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        background: linear-gradient(135deg, #8a2be2, #c34bff);
+        color: #fff;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(195,75,255,0.5); }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-bottom: 2px solid #8a2be2;
+        background: transparent;
+        color: #fff;
+        font-size: 16px;
+    }
+    input::placeholder { color: #aaa; }
+
+    label { float: left; font-size: 14px; margin-top: 10px; }
+
+    .forgot { text-align: right; margin: -5px 0 10px 0; font-size: 14px; }
+    .forgot a { color: #c34bff; text-decoration: none; }
+    .forgot a:hover { text-decoration: underline; }
+
+    .or { margin: 10px 0; font-size: 14px; color: blue; }
+
+    .social {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .fb { background: #03287f; color: #fff; }
+    .google { background: #db4437; color: #fff; }
+
+    .small-text { font-size: 14px; margin-top: 10px; }
+    .small-text span { color: #8a2be2; cursor: pointer; font-weight: bold; }
+
+    .icon { width: 20px; height: 20px; }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media screen and (max-width: 768px){
+        .container { max-width: 350px; padding: 15px; }
+        .logo { font-size: 36px; }
+        .btn { font-size: 14px; padding: 10px; }
+    }
+    @media screen and (max-width: 480px){
+        .container { max-width: 300px; padding: 10px; }
+        .logo { font-size: 28px; }
+        .btn { font-size: 14px; padding: 8px; }
+        input { font-size: 14px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- INTRO PAGE -->
+    <div class="card intro-page" id="introPage">
+        <h1 class="logo">KUICKOO</h1>
+        <img src="logo.jpeg" class="intro-img" alt="Logo">
+        <p class="tagline">Let’s Go Foodie</p>
+        <button class="btn" id="getStartedBtn">Get Started</button>
+        
+        
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="card login-page hidden" id="loginPage">
+        <h2>Login Now</h2>
+        <label>Email</label>
+        <input type="email" placeholder="Enter email">
+        <label>Password</label>
+        <input type="password" placeholder="Enter password">
+        <p class="forgot"><a href="#">Forgot Password?</a></p>
+        <a href="HOMEPAGE.html">
+        <button class="btn">Login</button>
+        </a>
+        <p class="or">Or login with</p>
+        <button class="social fb">
+            <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" class="icon">Facebook
+        </button>
+        <button class="social google">
+            <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" class="icon">Google
+        </button>
+        <p class="small-text">Don't have an account? <span id="openSignup">Sign Up</span></p>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div class="card signup-page hidden" id="signupPage">
+        <h2>Sign Up Now</h2>
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+        <label>Email</label>
+        <input type="email" placeholder="Enter email">
+        <label>Password</label>
+        <input type="password" placeholder="Enter password">
+        <a href="HOMEPAGE.html">
+        <button class="btn">Sign Up</button>
+        </a>
+        <p class="or">Or signup with</p>
+        <button class="social fb">
+            <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" class="icon">Facebook
+        </button>
+        <button class="social google">
+            <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" class="icon">Google
+        </button>
+    </div>
+
+</div>
+
+<!-- JS SWITCH -->
+<script>
+document.getElementById("getStartedBtn").onclick = function () {
+    document.getElementById("introPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+};
+
+document.getElementById("openSignup").onclick = function () {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.remove("hidden");
+};
+</script>
+
+</body>
+</html>

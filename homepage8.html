@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Purple Neon Restaurant UI — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0610;
+    --card:#0f0b14;
+    --muted:#bdb6c8;
+    --neon-1:#8a2be2;        /* purple */
+    --neon-2:#c34bff;        /* magenta */
+    --gold:#d4af37;
+    --glass: rgba(255,255,255,0.04);
+  }
+
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+    background: linear-gradient(180deg,#07030a 0%, #0d0711 60%);
+    color: #f3f1f6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:84px; /* space for bottom nav */
+  }
+
+  /* TOP LOCATION BAR (glass + neon accent) */
+  .location-bar{
+    backdrop-filter: blur(6px);
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 6px 20px rgba(113, 64, 226, 0.06);
+    position:sticky;
+    top:0;
+    z-index:40;
+  }
+  .loc-left{display:flex;gap:12px;align-items:center}
+  .loc-pill{
+    display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;
+    background: linear-gradient(90deg, rgba(138,43,226,0.14), rgba(195,75,255,0.07));
+    border:1px solid rgba(195,75,255,0.12);
+    box-shadow: 0 6px 18px rgba(138,43,226,0.06);
+    cursor:pointer;
+    transition:transform .18s ease;
+  }
+  .loc-pill:hover{transform:translateY(-3px)}
+  .loc-icon{font-size:20px;background:linear-gradient(90deg,var(--neon-1),var(--neon-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .loc-text .title{font-weight:700;font-size:14px}
+  .loc-text .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* hamburger on right */
+  .menu-icon{font-size:22px;cursor:pointer;color:var(--muted)}
+
+  /* NAVBAR (brand + nav) */
+  .navbar{
+    display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+    gap:12px;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand .logo{
+    width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--neon-1),var(--neon-2));
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:white;box-shadow: 0 6px 18px rgba(138,43,226,0.18)
+  }
+  .brand h1{font-size:18px;margin-left:6px;color:#fff}
+  .nav-links{display:flex;gap:14px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:6px 10px;border-radius:8px}
+  .nav-links a:hover{color:white;background:linear-gradient(90deg, rgba(138,43,226,0.08), rgba(195,75,255,0.06))}
+
+  /* hero */
+  .hero{
+    margin:16px;
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+    min-height:160px;
+    background:linear-gradient(90deg, rgba(138,43,226,0.18), rgba(195,75,255,0.14));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 12px 40px rgba(99, 39, 167, 0.14);
+    animation: heroFloat 6s ease-in-out infinite;
+  }
+  @keyframes heroFloat{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  .hero h2{font-size:26px;letter-spacing:0.3px;text-align:center;color: #fff}
+  .hero p{font-size:13px;color:rgba(255,255,255,0.9);margin-top:6px}
+
+  /* container grid */
+  .wrap{max-width:1150px;margin:18px auto;padding:0 16px}
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:16px;
+    margin-top:16px;
+  }
+
+  /* card */
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow: 0 8px 30px rgba(2,0,8,0.5);
+    border: 1px solid rgba(255,255,255,0.03);
+    transition: transform .25s ease, box-shadow .25s ease;
+    position:relative;
+    min-height: 320px;
+    display:flex;flex-direction:column;
+    opacity:0; transform: translateY(18px) scale(.995);
+    animation: cardIn .5s forwards;
+  }
+  @keyframes cardIn{to{opacity:1;transform:none}}
+
+  .card:hover{transform:translateY(-8px) scale(1.01); box-shadow: 0 18px 40px rgba(138,43,226,0.12)}
+  .thumb{height:150px;width:100%;object-fit:cover;display:block}
+  .card-body{padding:12px 14px;flex:1;display:flex;flex-direction:column}
+  .title{font-weight:700;font-size:16px}
+  .meta{color:var(--muted);font-size:13px;margin-top:6px}
+  .badge{
+    position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,var(--neon-2),var(--neon-1));
+    color:white;font-weight:700;font-size:12px;box-shadow:0 6px 20px rgba(195,75,255,0.12)
+  }
+  .rating{
+    position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,0.45);
+    color:var(--gold);font-weight:700;font-size:13px;border:1px solid rgba(212,175,55,0.12)
+  }
+
+  .card-footer{display:flex;gap:10px;margin-top:auto}
+  .btn{
+    flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;font-size:14px;cursor:pointer;
+    background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:#fff;box-shadow: 0 8px 18px rgba(138,43,226,0.12);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(138,43,226,0.18)}
+  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+  /* gold CTA small */
+  .gold-cta{background:linear-gradient(90deg,#ffd87a,#d4af37);color:#1b0f00;padding:8px 12px;border-radius:8px;font-weight:800}
+
+  /* bottom nav (mobile app style) */
+  .bottom-nav{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;
+    width:92%;max-width:980px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  }
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:12px}
+  .nav-item.active{color:white}
+  .fab{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--neon-2),var(--neon-1));color:white;font-weight:800;font-size:20px;
+    transform:translateY(-18px);box-shadow:0 12px 30px rgba(195,75,255,0.16);cursor:pointer;border:4px solid rgba(255,255,255,0.03)
+  }
+
+  /* sidebar slide-in */
+  .sidebar{
+    z-index:80;
+    box-shadow: 0 40px 80px rgba(2,0,8,0.8);
+  }
+
+  /* modal */
+  .modal-back{
+    position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,0,8,0.6), rgba(20,8,35,0.6));display:none;align-items:center;justify-content:center;z-index:90;
+  }
+  .modal{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;padding:18px;width:92%;max-width:520px;border:1px solid rgba(255,255,255,0.04)
+  }
+  .modal h3{margin-bottom:6px}
+  .modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;cursor:pointer;color:var(--muted)}
+  .chip.active{background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;border:none;box-shadow:0 10px 26px rgba(138,43,226,0.12)}
+
+  /* responsive */
+  @media(min-width:1000px){
+    .hero{min-height:200px}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none}
+    .brand h1{display:none}
+    .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{min-height:300px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- LOCATION + MENU -->
+  <div class="location-bar">
+    <div class="loc-left">
+      <div class="loc-pill" onclick="detectLocation()">
+        <div class="loc-icon">📍</div>
+        <div class="loc-text">
+          <div class="title" id="locTitle">Use Your Current Location</div>
+          <div class="sub" id="locSub">Tap to auto-detect</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="padding-right:10px;color:var(--muted);font-weight:600">Welcome, Harsh</div>
+      <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    </div>
+  </div>
+
+  <!-- NAVBAR / BRAND -->
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">FP</div>
+      <h1>FoodPoint</h1>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Help</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div style="text-align:center">
+      <h2>Discover neon-night restaurants near you</h2>
+      <p style="opacity:.9">Purple glow, premium gold highlights — pick your spot & book slots instantly.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:8px">
+      <div style="color:var(--muted)">Showing <strong id="countLabel">30</strong> restaurants</div>
+      <div style="display:flex;gap:8px">
+        <button class="chip" onclick="sortBy('rating')">Top Rated</button>
+        <button class="chip" onclick="sortBy('distance')">Nearest</button>
+        <button class="chip" onclick="sortBy('price')">Budget</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- BOTTOM NAV (mobile app style) -->
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goHome()" id="navHome">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11L12 3l9 8v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <div>Home</div>
+    </div>
+
+    <div class="nav-item" onclick="openBookings()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M5 7v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Bookings</div>
+    </div>
+
+    <div class="fab" onclick="openQuick()">+</div>
+
+    <div class="nav-item" onclick="openProfile()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Profile</div>
+    </div>
+
+    <div class="nav-item" onclick="openHelp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v2M7 7a5 5 0 1 1 10 0c0 3-5 3-5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Help</div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar" class="sidebar" style="left:-300px">
+    <div style="padding:18px;border-bottom:1px solid rgba(255,255,255,0.03)">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--neon-1),var(--neon-2));display:flex;align-items:center;justify-content:center;font-weight:800">H</div>
+        <div>
+          <div style="font-weight:800">Harsh Raj</div>
+          <div style="font-size:13px;color:var(--muted)">harsh@example.com</div>
+        </div>
+      </div>
+    </div>
+    <a href="#" onclick="openProfile();return false">Account Profile</a>
+    <a href="#" onclick="openBookings();return false">Booked Food</a>
+    <a href="#" onclick="openCanceled();return false">Canceled Bookings</a>
+    <a href="#" onclick="openSettings();return false">Settings</a>
+    <a href="#" onclick="logout();return false">Logout</a>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modalBack" class="modal-back" onclick="if(event.target===this) closeModal()">
+    <div id="modalBox" class="modal"></div>
+  </div>
+
+<script>
+  /* Sample data generator */
+  const imgs = [
+    "photo-1552566626-52f8b828add9",
+    "photo-1540189549336-e6e99c3679fe",
+    "photo-1553621042-f6e147245754",
+    "photo-1504674900247-0877df9cc836",
+    "photo-1529042410759-befb1204b468",
+    "photo-1521305916504-4a1121188589",
+    "photo-1473093226795-af9932fe5856"
+  ];
+
+  const names = [
+    "Spicy Bites","Taste Hub","Royal Dining","Urban Dine","Food Villa","Kitchen King","Masala Street",
+    "Zaika Point","Flavour World","Punjabi Rasoi","Biryani House","Veg Delight","Tandoori Treat",
+    "The Curry Box","Family Feast","Zayka Junction","Fast & Fresh","Meal Magic","Pocket Cafe",
+    "Dinner Hub","Royal Rasoda","Crispy Corner","The Spice Room","GoodTaste","Night Bites",
+    "Chill & Grill","Food Lounge","Mega Bite","Delicious Den","Tasty Flame"
+  ];
+
+  // create 30 restaurant objects
+  const restaurants = [];
+  for(let i=0;i<30;i++){
+    restaurants.push({
+      id: 'r'+(i+1),
+      name: names[i] || ('Restaurant '+(i+1)),
+      img: `https://images.unsplash.com/${imgs[i % imgs.length]}?auto=format&fit=crop&w=1200&q=60`,
+      category: (i%3===0)? 'North Indian, Tandoor' : (i%3===1)? 'Chinese, Continental' : 'Fast Food, Snacks',
+      price: ['₹300 for two','₹450 for two','₹800 for two'][i%3],
+      distance: ( (i%7)+1 ) + ' km',
+      rating: (4 + ((i%10)/10)).toFixed(1),
+      tag: (i%5===0)? 'Popular' : (i%7===0)? 'Flat 15% OFF' : ''
+    });
+  }
+
+  const grid = document.getElementById('grid');
+
+  function renderGrid(list){
+    grid.innerHTML = '';
+    list.forEach((r, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = (idx * 30) + 'ms';
+      card.innerHTML = `
+        ${r.tag ? `<div class="badge">${r.tag}</div>` : ''}
+        <div class="rating">${r.rating} ★</div>
+        <img class="thumb" src="${r.img}" alt="${r.name}">
+        <div class="card-body">
+          <div class="title">${r.name}</div>
+          <div class="meta">${r.category} • ${r.distance}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div class="gold-cta">${r.price}</div>
+            <div style="color:var(--muted);font-size:13px">Open • 11:00 - 22:30</div>
+          </div>
+          <div class="card-footer" style="margin-top:12px">
+            <button class="btn secondary" onclick="openContact('${r.id}')">Contact</button>
+            <button class="btn" onclick="openDetail('${r.id}')">Check Availability</button>
+          </div>
+        </div>
+      `;
+      // attach to grid
+      grid.appendChild(card);
+    });
+    document.getElementById('countLabel').innerText = list.length;
+  }
+
+  // initial render
+  renderGrid(restaurants);
+
+  /* Sidebar toggle */
+  function toggleSidebar(){
+    const sb = document.getElementById('sidebar');
+    sb.style.left = sb.style.left === '0px' ? '-300px' : '0px';
+  }
+
+  /* sample actions */
+  function openContact(id){
+    const r = restaurants.find(x=>x.id===id);
+    openModal(`
+      <h3>Contact ${r.name}</h3>
+      <div style="color:var(--muted)">Phone: +91 9XXXXXXXXX</div>
+      <div class="row" style="margin-top:12px">
+        <a class="chip" href="https://wa.me/919999999999" target="_blank">WhatsApp</a>
+        <a class="chip" href="tel:+919999999999">Call</a>
+        <button class="chip" onclick="closeModal()">Close</button>
+      </div>
+    `);
+  }
+
+  function openDetail(id){
+    const r = restaurants.find(x=>x.id===id);
+    openModal(`
+      <h3>${r.name}</h3>
+      <div style="color:var(--muted);margin-bottom:8px">${r.category} • ${r.distance}</div>
+      <img src="${r.img}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="chip" onclick="pickSlot('11:00 AM')">11:00 AM</button>
+        <button class="chip" onclick="pickSlot('11:30 AM')">11:30 AM</button>
+        <button class="chip" onclick="pickSlot('12:00 PM')">12:00 PM</button>
+        <button class="chip" onclick="pickSlot('01:00 PM')">01:00 PM</button>
+        <button class="chip" onclick="pickSlot('07:00 PM')">07:00 PM</button>
+        <button class="chip" onclick="pickSlot('08:00 PM')">08:00 PM</button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" onclick="confirmBooking('${r.id}')">Book Slot</button>
+        <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    `);
+  }
+
+  function pickSlot(slot){
+    // mark active visually inside modal
+    document.querySelectorAll('#modalBox .chip').forEach(c=>c.classList.remove('active'));
+    event.target.classList.add('active');
+    // set chosen slot in a temporary variable
+    window.__chosenSlot = slot;
+  }
+
+  function confirmBooking(id){
+    const r = restaurants.find(x=>x.id===id);
+    const slot = window.__chosenSlot || 'Not selected';
+    closeModal();
+    openModal(`<h3>Booking Sent</h3><div style="color:var(--muted);margin-bottom:8px">${r.name} — <strong>${slot}</strong></div>
+      <div style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Ok</button><button class="chip" onclick="openBookings()">View Bookings</button></div>`);
+  }
+
+  // modal helpers
+  function openModal(html){
+    document.getElementById('modalBox').innerHTML = html;
+    document.getElementById('modalBack').style.display = 'flex';
+  }
+  function closeModal(){
+    document.getElementById('modalBack').style.display = 'none';
+    document.getElementById('modalBox').innerHTML = '';
+  }
+
+  // bottom nav handlers
+  function goHome(){ window.scrollTo({top:0,behavior:'smooth'}); }
+  function openBookings(){ openModal('<h3>Your bookings</h3><p style="color:var(--muted)">No bookings yet — demo mode</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+  function openProfile(){ openModal('<h3>Profile</h3><p style="color:var(--muted)">Harsh Raj<br>harsh@example.com</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+  function openHelp(){ openModal('<h3>Help</h3><p style="color:var(--muted)">Support & FAQs</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+  function openQuick(){ openModal('<h3>Quick Actions</h3><div class="row"><button class="chip" onclick="openBookings()">My Bookings</button><button class="chip" onclick="openProfile()">Account</button><button class="chip" onclick="closeModal()">Close</button></div>') }
+
+  /* small utilities for sort (demo) */
+  function sortBy(key){
+    let list = restaurants.slice();
+    if(key==='rating') list.sort((a,b)=>parseFloat(b.rating)-parseFloat(a.rating));
+    else if(key==='distance') list.sort((a,b)=> parseFloat(a.distance) - parseFloat(b.distance));
+    else if(key==='price') list.sort((a,b)=> a.price.localeCompare(b.price));
+    renderGrid(list);
+  }
+
+  function openCanceled(){ openModal('<h3>Canceled bookings</h3><p style="color:var(--muted)">No canceled bookings</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+  function openSettings(){ openModal('<h3>Settings</h3><p style="color:var(--muted)">Theme & Preferences</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+  function logout(){ openModal('<h3>Logged out</h3><p style="color:var(--muted)">You have been logged out (demo)</p><div style="margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>') }
+
+  /* location detect demo (uses Geolocation if allowed) */
+  function detectLocation(){
+    const title = document.getElementById('locTitle');
+    const sub = document.getElementById('locSub');
+    sub.innerText = 'Detecting…';
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const lat = pos.coords.latitude.toFixed(3), lon = pos.coords.longitude.toFixed(3);
+        title.innerText = `Location: ${lat}, ${lon}`;
+        sub.innerText = 'Auto-detected';
+      }, err=>{
+        sub.innerText = 'Permission denied — using Lucknow';
+        title.innerText = 'Lucknow, India';
+      }, {timeout:7000});
+    } else {
+      sub.innerText = 'Not supported';
+    }
+  }
+
+  // small entrance animation: staggered
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((c,i)=> c.style.animationDelay = (i*40)+'ms');
+  });
+
+</script>
+</body>
+</html>

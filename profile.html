@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KUICKO — Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+body{font-family:'Poppins',sans-serif;background:#f6f6f6;padding:18px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);margin-bottom:12px}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.field{margin-bottom:12px}
+label{display:block;font-size:13px;color:#666;margin-bottom:6px}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+button.save{padding:10px 14px;background:#8a2be2;color:white;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><a href="home.html">← Home</a><h3>My Profile</h3></div>
+
+<div class="card">
+  <div style="display:flex;gap:12px;align-items:center">
+    <img src="harsh.jpeg" style="width:80px;height:80px;border-radius:12px;object-fit:cover">
+    <div>
+      <div style="font-weight:800">Harsh Raj</div>
+      <div style="color:#666">Member since 2025</div>
+    </div>
+    <div style="margin-left:auto"><button onclick="logout()" style="padding:8px 10px;border-radius:8px;border:none;background:#eee;cursor:pointer">Logout</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="field">
+    <label>Username</label>
+    <input id="username" value="Harsh Raj">
+  </div>
+  <div class="field">
+    <label>Email</label>
+    <input id="email" value="harsh@example.com">
+  </div>
+  <div class="field">
+    <label>Phone</label>
+    <input id="phone" value="+91 98765 43210">
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="save" onclick="saveProfile()">Save</button>
+    <button onclick="window.location.href='help.html'">Need help?</button>
+  </div>
+</div>
+
+<script>
+function saveProfile(){
+  const u = document.getElementById('username').value;
+  const e = document.getElementById('email').value;
+  const p = document.getElementById('phone').value;
+  alert('Profile saved (demo):\\n' + u + '\\n' + e + '\\n' + p);
+}
+function logout(){ alert('Logged out (demo).'); window.location.href='home.html'; }
+</script>
+
+</body>
+</html>

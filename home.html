@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KUICKO — Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+<style>
+:root{
+  --bg:#0b0610;
+  --card:#0f0b14;
+  --muted:#555;
+  --neon-1:#8a2be2;
+  --neon-2:#c34bff;
+  --gold:#d4af37;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  padding-bottom:80px;
+  background:rgb(236,236,236);
+}
+
+.location-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:12px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(8px);
+  background:white;
+  z-index:2000;
+  border-bottom:1px solid #eee;
+}
+.user-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:#555;
+}
+.user-pic{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #eee;
+}
+.loc-pill{
+  padding:8px 14px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border-radius:999px;
+  background:rgba(112,6,211,0.14);
+  border:1px solid rgba(179,60,238,0.12);
+  cursor:pointer;
+}
+.loc-text .title{font-size:14px;font-weight:700}
+
+.navbar{
+  position:fixed;
+  top:56px;
+  left:0;
+  width:100%;
+  padding:25px 18px;
+  background:white;
+  z-index:1750;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+}
+.logo-box{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.strip{
+  position:absolute;
+  width:100%;
+  height:26px;
+  background:#f3efec;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+}
+.logo-text{
+  font-family:"Times New Roman";
+  font-size:40px;
+  font-weight:900;
+  letter-spacing:5px;
+  z-index:2;
+  position:relative;
+}
+.clock-img{
+  width:50px;
+  height:50px;
+  margin-left:-12px;
+  border-radius:50%;
+  z-index:2;
+}
+
+#sidebar{
+  position:fixed;
+  top:112px;
+  left:-260px;
+  width:260px;
+  height:calc(100vh - 112px);
+  background:#120b18;
+  padding:18px;
+  border-right:1px solid rgba(255,255,255,0.05);
+  transition:0.35s ease;
+  z-index:1700;
+}
+#sidebar a{
+  display:block;
+  padding:14px 6px;
+  color:#ddd;
+  text-decoration:none;
+}
+#sidebar a:hover{color:white}
+
+.hero{
+  margin-top:220px;
+  margin:16px;
+  border-radius:14px;
+  min-height:400px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(90deg,rgba(138,43,226,.18),rgba(195,75,255,.14));
+  text-align:center;
+}
+.hero{
+  margin-top:220px;
+  margin:80px;
+  border-radius:14px;
+  min-height:400px;
+
+  /* ⭐ ADD BANNER IMAGE HERE ⭐ */
+  background-image: url("resturant2.jpg");
+  background-size: cover;
+  background-position: center;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.search-box{
+  width:100%;
+  padding:0 16px;
+  margin-top:170px;   /* ← search bar ko neeche laata hai */
+  z-index: 1600;
+  position: relative;
+}
+
+.search-box input{
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  background:white;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+
+
+
+.wrap{
+  max-width:1150px;
+  margin:auto;
+  padding:0 16px;
+}
+.grid{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.card{
+  background:#eea62b;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);
+  overflow:hidden;
+  transition:.3s;
+  position:relative;
+}
+.card:hover{transform:translateY(-6px);}
+.thumb{width:100%;height:150px;object-fit:cover}
+.badge{
+  position:absolute;top:12px;left:12px;
+  background:linear-gradient(90deg,var(--neon-2),var(--neon-1));
+  padding:6px 10px;border-radius:10px;color:white;font-size:12px;
+}
+.rating{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,0,0,0.45);
+  padding:6px 10px;border-radius:10px;color:var(--gold);
+  font-weight:700;
+}
+.card-body{padding:12px}
+.gold-cta{
+  background:linear-gradient(90deg,#ffd87a,#d4af37);
+  padding:8px 12px;border-radius:8px;font-weight:700;color:black;
+}
+.card-footer{display:flex;gap:10px;margin-top:12px}
+.btn{
+  flex:1;padding:10px;border:none;border-radius:10px;color:white;background:green;cursor:pointer;font-weight:700;
+}
+.btn.secondary{background:black;border:1px solid rgba(255,255,255,0.18);color:white;}
+
+.chip{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.1);
+  background:transparent;
+  margin-right:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.2s;
+}
+.chip:hover{background:rgba(138,43,226,0.2);color:white;}
+
+.bottom-nav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:1px;
+  width:110%;
+  max-width:1450px;
+  display:flex;
+  justify-content:space-between;
+  background:white;
+  padding:12px;
+  border-radius:14px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  z-index:1500;
+  
+}
+.nav-item{text-align:center;font-size:12px;color:#666; text-decoration: none;}
+</style>
+</head>
+
+<body>
+
+<div class="location-bar">
+  <div class="loc-pill">
+      📍  
+      <div class="loc-text">
+        <div class="title">Use Your Current Location</div>
+        <div style="font-size:12px;opacity:.6">Tap to auto-detect</div>
+      </div>
+  </div>
+
+  <div class="user-box">
+    <span>Welcome, Harsh</span>
+    <img src="harsh.jpeg" class="user-pic">
+  </div>
+</div>
+
+<div class="navbar">
+  <div onclick="toggleSidebar()" style="font-size:28px;cursor:pointer;">☰</div>
+  <div class="logo-box">
+    <div class="strip"></div>
+    <h1 class="logo-text">KUICKO</h1>
+    <img src="clock.jpeg" class="clock-img">
+  </div>
+</div>
+<!-- SEARCH BAR -->
+ <!-- SEARCH BAR -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search restaurants…" oninput="searchRestaurant()">
+</div>
+
+
+
+
+<div id="sidebar">
+  <div style="color:white;font-size:20px;font-weight:700;margin-bottom:10px">Harsh Raj</div>
+  <a href="#">Profile</a>
+  <a href="#">Bookings</a>
+  <a href="#">Settings</a>
+  <a href="#">Logout</a>
+</div>
+
+<div class="hero">
+  <div>
+    <h2>Discover neon-night restaurants</h2>
+    <p style="opacity:.8">Purple glow with premium gold vibes</p>
+    
+    
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0">
+    <div>
+      <button class="chip" onclick="sortBy('rating')">Top Rated</button>
+      <button class="chip" onclick="sortBy('distance')">Nearest</button>
+      <button class="chip" onclick="sortBy('price')">Budget</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!--bottom navbar-->
+<div class="bottom-nav">
+
+  <a href="home.html" class="nav-item">
+    <i class="bi bi-house-door"></i>
+    <div>Home</div>
+  </a>
+
+  <a href="category.html" class="nav-item">
+    <i class="bi bi-egg-fried"></i>
+    <div>Category</div>
+  </a>
+
+  <a href="trackorder.html" class="nav-item">
+    <i class="bi bi-truck"></i>
+    <div>Track Order</div>
+  </a>
+
+  <a href="profile.html" class="nav-item">
+    <i class="bi bi-person-circle"></i>
+    <div>Profile</div>
+  </a>
+
+  <a href="help.html" class="nav-item">
+    <i class="bi bi-question-circle"></i>
+    <div>Help</div>
+  </a>
+
+</div>
+
+
+
+<script>
+function toggleSidebar(){
+  const sb=document.getElementById("sidebar");
+  sb.style.left = (sb.style.left==="0px") ? "-260px" : "0px";
+}
+
+const imgs=[
+
+"food.jpg",
+"katorifood.jpg",
+"desifood.jpg",
+"desifood2.jpg",
+"desifood3.jpg",
+"desifood4.jpg",
+"desifood5.jpeg",
+"desifood6.png",
+"desifood7.jpeg",
+"desifood8.jpeg",
+"desifood9.jpeg",
+"desifood10.jpeg",
+"desifood11.jpeg",
+"desifood12.jpeg",
+"desifood13.jpeg",
+"desifood14.jpeg",
+"desifood15.jpeg",
+"desifood16.jpeg",
+"desifood17.jpeg",
+"desifood18.jpeg",
+
+];
+
+const names=[
+
+  "Spice Junction",
+  "",
+  "Urban Rasoi",
+  "The Curry House",
+  "Zayka Point",
+  "Grill & Chill",
+  "Flavour Factory",
+  "Masala Street",
+  "Food Carnival",
+  "Sky Blue",
+  "Dine & Shine",
+  "Urban Zaika",
+  "Kitchen King",
+  "Royal Tadka",
+  "Midnight Munch",
+  "Taste Avenue",
+  "Punjabi Haveli",
+  "Cholle walle",
+  "BBQ Express",
+  "Zaika Darbar"
+];
+
+
+  
+ 
+
+
+const restaurants=[];
+for(let i=0;i<20;i++){
+  restaurants.push({
+   name: names[i] || "Restaurant " + (i+1),
+
+
+    img: imgs[i % imgs.length],
+    
+
+
+
+    category:"North Indian • Chinese",
+    distance:`${(i%7)+1} km`,
+    price:["₹300","₹450","₹800"][i%3],
+    rating:(4+(i%10)/10).toFixed(1),
+    tag:(i%4===0)?"Popular":""
+  });
+}
+
+function render(list){
+  const grid=document.getElementById("grid");
+  grid.innerHTML=list.map(r=>`
+    <div class="card">
+      ${r.tag?`<div class="badge">${r.tag}</div>`:""}
+      <div class="rating">${r.rating}★</div>
+      <img class="thumb" src="${r.img}">
+      <div class="card-body">
+        <h3>${r.name}</h3>
+        <div style="opacity:.7">${r.category} • ${r.distance}</div>
+        <div style="margin-top:10px">
+          <div class="gold-cta">${r.price} for two</div>
+        </div>
+        <div class="card-footer">
+
+          <button class="btn secondary">Contact</button>
+
+          <!-- ⭐ UPDATED BOOK BUTTON → overviewpagr.html -->
+          <button class="btn" onclick="window.location.href='overviewpagr.html'">
+            Book
+          </button>
+
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function sortBy(type){
+  let sorted=[...restaurants];
+  if(type==="rating") sorted.sort((a,b)=>b.rating-a.rating);
+  if(type==="distance") sorted.sort((a,b)=>parseFloat(a.distance)-parseFloat(b.distance));
+  if(type==="price") sorted.sort((a,b)=>parseInt(a.price.replace("₹",""))-parseInt(b.price.replace("₹","")));
+  render(sorted);
+}
+
+render(restaurants);
+function searchRestaurant() {
+  let q = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  let filtered = restaurants.filter(r =>
+    r.name.toLowerCase().includes(q)
+  );
+
+  render(filtered);
+}
+
+</script>
+
+</body>
+</html>

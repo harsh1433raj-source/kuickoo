@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KUICKO — Restaurant Overview & Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== THEME ========== */
+:root{
+  --bg:#f0f0f0;
+  --card:#fff;
+  --neon-1:#8a2be2;
+  --neon-2:#c34bff;
+  --gold:#d4af37;
+  --muted:#6b6b6b;
+}
+
+/* ========== RESET ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:#222;-webkit-font-smoothing:antialiased}
+
+/* ========== TOP BARS ========== */
+.location-bar{
+  position:fixed;top:0;left:0;width:100%;padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+  backdrop-filter:blur(8px);background:white;border-bottom:1px solid #eee;z-index:2000;
+}
+.loc-pill{padding:8px 14px;display:flex;gap:10px;align-items:center;border-radius:999px;background:rgba(112,6,211,0.14);border:1px solid rgba(179,60,238,0.12);cursor:pointer;}
+.loc-text .title{font-size:14px;font-weight:700;}
+.user-box{display:flex;align-items:center;gap:10px;font-size:14px;color:#555;}
+.user-pic{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #eee;}
+
+.navbar{
+  position:fixed;top:56px;left:0;width:100%;padding:20px 18px;
+  display:flex;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid #eee;z-index:1750;
+}
+.logo-box{position:relative;display:flex;align-items:center;}
+.strip{position:absolute;width:100%;height:26px;background:#f3efec;top:50%;transform:translateY(-50%);z-index:1;}
+.logo-text{font-family:"Times New Roman";font-size:32px;font-weight:900;letter-spacing:5px;z-index:2;position:relative;}
+.clock-img{width:45px;height:45px;margin-left:-12px;border-radius:50%;}
+
+/* ========== SIDEBAR ========== */
+#sidebar{position:fixed;top:112px;left:-260px;width:260px;height:calc(100vh - 112px);background:#120b18;padding:18px;border-right:1px solid rgba(255,255,255,0.05);transition:0.35s ease;z-index:1700;}
+#sidebar a{display:block;padding:14px 6px;color:#ddd;text-decoration:none;}
+#sidebar a:hover{color:white;}
+
+/* ========== PAGE WRAP & TABS ========== */
+.wrap{max-width:1150px;margin:auto;padding:140px 16px 80px 16px;}
+.tabs{display:flex;gap:10px;margin-bottom:20px;}
+.tabs button{padding:10px 20px;border:none;border-radius:10px;background:#eee;cursor:pointer;font-weight:700;transition:.2s;}
+.tabs button.active{background:linear-gradient(135deg,var(--neon-1),var(--neon-2));color:white;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ========== OVERVIEW CARD ========== */
+.overview-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,0.1);transition:.3s;margin-bottom:20px;}
+.res-banner{width:100%;height:290px;object-fit:cover;}
+.overview-content{padding:20px;}
+.rating-location{display:flex;justify-content:space-between;align-items:center;margin:10px 0;}
+.rating{background: linear-gradient(90deg, var(--neon-1), var(--neon-2));color:white;padding:6px 12px;border-radius:12px;font-weight:700;}
+.category-distance{font-size:14px;color:#555;}
+.location-section,.food-categories-section,.timing-section,.facilities-section{margin-top:16px;}
+.location-btn{margin-top:8px;background: linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;transition:.2s;}
+.food-categories .chip,.facilities span{display:inline-block;padding:8px 14px;margin:4px;border-radius:999px;background: linear-gradient(135deg,var(--neon-2),var(--neon-1));color:white;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;}
+
+/* ========== MENU & ORDER FLOW: styles merged ========== */
+.container-menu{max-width:1100px;margin:0 auto;padding:0}
+.top-row{display:flex;gap:16px;align-items:flex-start}
+.left{flex:1;min-width:280px}
+.right{width:360px;min-width:260px}
+
+.overview-mini{background:white;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.06);margin-bottom:16px}
+.chip{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--neon-2),var(--neon-1));color:white;font-weight:700;margin-right:8px;font-size:13px}
+
+.menu-card{background:white;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.menu-item{display:flex;gap:12px;padding:12px;border-radius:10px;border:1px solid #f0f0f0;margin-bottom:12px;align-items:center}
+.menu-item:hover{box-shadow:0 8px 20px rgba(138,43,226,0.06)}
+.mi-thumb{width:110px;height:84px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.mi-body{flex:1}
+.mi-title{font-weight:700;margin-bottom:6px}
+.mi-meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.mi-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.price{font-weight:800}
+.rating-badge{background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;padding:6px 8px;border-radius:10px;font-weight:700;font-size:13px}
+.pick-btn{padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--neon-2),var(--neon-1));color:white;font-weight:700;cursor:pointer;}
+.pick-btn.picked{background:transparent;border:1px solid rgba(0,0,0,0.08);color:#333}
+
+/* CART / RIGHT PANE */
+.cart-card{background:white;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.06);position:sticky;top:80px}
+.cart-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cart-items{max-height:360px;overflow:auto;margin-bottom:12px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #eee}
+.cart-row .cname{font-weight:600}
+.qty-controls{display:flex;gap:8px;align-items:center}
+.qty-controls button{width:28px;height:28px;border-radius:6px;border:none;background:#eee;cursor:pointer}
+.total-row{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:12px}
+.continue-btn{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;font-weight:800;cursor:pointer;margin-top:12px}
+.continue-btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* MODALS & FLOW */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:200}
+.modal{background:white;border-radius:12px;padding:18px;max-width:680px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.slot-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.slot{padding:10px 12px;border-radius:10px;border:1px solid #eee;cursor:pointer}
+.slot.selected{background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;border-color:transparent}
+.rel-row{display:flex;gap:12px;margin-top:12px;align-items:center}
+.rel-type{padding:8px 12px;border-radius:10px;border:1px solid #eee;cursor:pointer}
+.rel-type.selected{background:#f7f0ff;border-color:transparent}
+.payment-options{display:flex;gap:10px;margin-top:12px}
+.pay-btn{flex:1;padding:12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.pay-btn.phonepe{background:#0B5EA1;color:white}
+.pay-btn.gpay{background:#2E7D32;color:white}
+.pay-btn.paytm{background:#0066CC;color:white}
+
+/* RESTAURANT POPUP */
+.restaurant-popup{position:fixed;right:16px;bottom:16px;background:white;padding:12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.2);z-index:250;display:none}
+.restaurant-popup h4{margin:0 0 6px 0}
+.r-btns{display:flex;gap:8px;margin-top:8px}
+.r-btn{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+.r-btn.accept{background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white}
+.r-btn.track{background:#eee}
+
+/* TOAST */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:linear-gradient(90deg,var(--neon-1),var(--neon-2));color:white;padding:10px 16px;border-radius:8px;font-weight:700;display:none;z-index:300}
+
+/* RESPONSIVE */
+@media screen and (max-width:900px){
+  .top-row{flex-direction:column}
+  .right{width:100%}
+  .cart-card{position:static;top:auto}
+}
+@media screen and (max-width:480px){
+  .res-banner{height:160px}
+  .menu-item{flex-direction:column;align-items:flex-start}
+  .mi-right{align-self:flex-end;flex-direction:row;gap:12px}
+  .right{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BARS -->
+<div class="location-bar">
+  <div class="loc-pill">📍<div class="loc-text"><div class="title">Use Your Current Location</div></div></div>
+  <div class="user-box"><span>Welcome, Harsh</span><img src="harsh.jpeg" class="user-pic" alt="Harsh"></div>
+</div>
+
+<div class="navbar">
+  <div onclick="toggleSidebar()" style="font-size:28px;cursor:pointer;">☰</div>
+  <div class="logo-box"><div class="strip"></div><div class="logo-text">KUICKO</div><img src="clock.jpeg" class="clock-img" alt=""></div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div style="color:white;font-size:20px;font-weight:700;margin-bottom:10px">Harsh Raj</div>
+  <a href="#">Profile</a>
+  <a href="#">Bookings</a>
+  <a href="#">Settings</a>
+  <a href="#">Logout</a>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="wrap">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('overview', event)">Overview</button>
+    <button class="tab-btn" onclick="openTab('menu', event)">Menu</button>
+    <button class="tab-btn" onclick="openTab('gallery', event)">Gallery</button>
+    <button class="tab-btn" onclick="openTab('reviews', event)">Reviews</button>
+  </div>
+
+  <!-- OVERVIEW SECTION -->
+  <div id="overview" class="section active">
+    <div class="overview-card">
+      <img id="resBanner" class="res-banner" src="modernresturant.jpg" alt="banner">
+      <div class="overview-content">
+        <h2 id="resName">Spicy Bites</h2>
+        <div class="rating-location">
+          <span class="rating" id="resRating">4.5★</span>
+          <span class="category-distance" id="resCategory">North Indian • Chinese • 2 km • ₹450 for two</span>
+        </div>
+
+        <div class="location-section">
+          <h3>Location</h3>
+          <div class="location" id="resLocation">123, MG Road, Lucknow</div>
+          <button class="location-btn" onclick="openMap()">Open in Google Maps</button>
+        </div>
+
+        <div class="food-categories-section">
+          <h3>Food Categories</h3>
+          <div class="food-categories">
+            <span class="chip">Indian Thali</span>
+            <span class="chip">Punjabi Thali</span>
+            <span class="chip">Chinese</span>
+          </div>
+        </div>
+
+        <div class="timing-section">
+          <h3>Opening & Closing Time</h3>
+          <div class="timing" id="resTiming">10:00 AM - 11:00 PM</div>
+        </div>
+
+        <div class="facilities-section">
+          <h3>Facilities</h3>
+          <div class="facilities">
+            <span>Wi-Fi</span>
+            <span>Parking</span>
+            <span>Outdoor Seating</span>
+            <span>AC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU SECTION (full menu + cart) -->
+  <div id="menu" class="section">
+    <div class="container-menu">
+      <div class="top-row">
+        <!-- LEFT: menu -->
+        <div class="left">
+          <div class="overview-mini">
+            <h3>Spicy Bites — Neon Night</h3>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+              <div class="chip">Popular</div>
+              <div style="color:var(--muted)">Open • 10:00 AM - 11:00 PM</div>
+            </div>
+          </div>
+
+          <div class="menu-card" id="menuList"><!-- generated items --></div>
+        </div>
+
+        <!-- RIGHT: cart -->
+        <div class="right">
+          <div class="cart-card">
+            <div class="cart-title">
+              <div style="font-weight:800">Your Selection</div>
+              <div style="color:var(--muted);font-size:13px" id="cartCount">0 items</div>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+              <div style="color:var(--muted);padding:8px 0">Pick items from menu — they will appear here.</div>
+            </div>
+
+            <div class="total-row">
+              <div>Total</div>
+              <div id="cartTotal">₹0</div>
+            </div>
+
+            <button id="continueOrderBtn" class="continue-btn" disabled>Continue Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY SECTION -->
+  <div id="gallery" class="section">
+    <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,0.06)">
+      <h2>Gallery</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+        <img src="resturant1.jpg" style="width:32%;border-radius:8px">
+        <img src="resturant2.jpg" style="width:32%;border-radius:8px">
+        <img src="resturant3.jpg" style="width:32%;border-radius:8px">
+        <img src="resturant4.jpg" style="width:40%;border-radius:8px">
+        <img src="resturant5.jpg" style="width:50%;border-radius:8px">
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS SECTION -->
+    <div id="reviews" class="section">
+    <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,0.06)">
+      <h2>Reviews</h2>
+      <div style="margin-top:12px">
+        <div style="padding:12px;border-bottom:1px solid #eee">
+          <strong>Rahul</strong> — <span style="color:var(--neon-1)">★★★★☆</span>
+          <p style="color:var(--muted);margin-top:6px">Great food and neon ambiance!</p>
+        </div>
+        <div style="padding:12px;border-bottom:1px solid #eee">
+          <strong>Sneha</strong> — <span style="color:var(--neon-1)">★★★★★</span>
+          <p style="color:var(--muted);margin-top:6px">Loved the paneer butter masala.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin-bottom:15px;">Customer Reviews</h2>
+
+    <!-- SHOW REVIEWS -->
+    <div id="reviewList" style="margin:15px 0;"></div>
+
+    <!-- ADD REVIEW BOX -->
+    <div class="review-box" style="
+        background:white;padding:20px;border-radius:12px;
+        box-shadow:0 5px 25px rgba(0,0,0,0.1);margin-top:25px;">
+        
+        <h3>Add Your Review</h3>
+
+        <!-- STAR RATING -->
+        <div id="starContainer" style="font-size:28px;margin:10px 0;cursor:pointer;">
+            <span class="star" data-val="1">☆</span>
+            <span class="star" data-val="2">☆</span>
+            <span class="star" data-val="3">☆</span>
+            <span class="star" data-val="4">☆</span>
+            <span class="star" data-val="5">☆</span>
+        </div>
+
+        <!-- NAME -->
+        <label>Your Name</label>
+        <input id="reviewName" type="text" placeholder="Enter your name" style="
+            width:100%;padding:10px;margin:5px 0 10px;border:1px solid #ccc;border-radius:8px;">
+
+        <!-- REVIEW TEXT -->
+        <label>Your Review</label>
+        <textarea id="reviewText" placeholder="Write your review..." style="
+            width:100%;padding:10px;height:100px;margin-bottom:10px;
+            border:1px solid #ccc;border-radius:8px;"></textarea>
+
+        <!-- SUBMIT -->
+        <button onclick="submitReview()" style="
+            width:100%;padding:12px;background:#8a2be2;color:white;
+            border:none;border-radius:8px;font-size:17px;font-weight:600;
+            cursor:pointer;letter-spacing:1px;">
+            Submit Review
+        </button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- PASTE CUSTOMER REVIEWS HTML HERE -->
+   
+
+
+<!-- SHOW REVIEWS -->
+<div id="reviewList" style="margin:15px 0;"></div>
+
+
+
+</div> <!-- end wrap -->
+
+<!-- MODAL for slots / relation / payment -->
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="flowModal"></div>
+</div>
+
+<!-- RESTAURANT POPUP -->
+<div class="restaurant-popup" id="restaurantPopup">
+  <h4>New order request</h4>
+  <div>There is one foodie waiting</div>
+  <div class="r-btns">
+    <button class="r-btn accept" id="restAcceptBtn">Accept</button>
+    <button class="r-btn track" id="restTrackBtn">Track</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Your order has been placed</div>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+/* ---------- UI helpers ---------- */
+function toggleSidebar(){
+  const sb=document.getElementById("sidebar");
+  sb.style.left = (sb.style.left==="0px") ? "-260px" : "0px";
+}
+function openTab(tabName, evt){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+}
+
+/* ---------- Open Google Maps ---------- */
+function openMap(){
+  const loc = document.getElementById('resLocation').innerText;
+  window.open(`https://www.google.com/maps/search/${encodeURIComponent(loc)}`, '_blank');
+}
+
+/* ---------- MENU ITEMS DATA (10 items) ---------- */
+const menuItems = [
+  { id:'f1', name:'Paneer Butter Masala', price:250, rating:4.6, category:'North Indian', img:'paneerbuttermasala.jpg' },
+  { id:'f2', name:'Chicken Biryani', price:320, rating:4.7, category:'Biryani', img:'chickenbiryani.jpeg' },
+  { id:'f3', name:'Veg Noodles', price:180, rating:4.3, category:'Chinese', img:'noodle.jpeg' },
+  { id:'f4', name:'Tandoori Chicken', price:360, rating:4.8, category:'Tandoor', img:'tandurichicken.jpeg' },
+  { id:'f5', name:'Masala Dosa', price:140, rating:4.4, category:'South Indian', img:'dosa.jpeg' },
+  { id:'f6', name:'Chicken Tikka Roll', price:190, rating:4.5, category:'Street Food', img:'chickentikka.jpeg' },
+  { id:'f7', name:'Paneer Tikka', price:280, rating:4.6, category:'Grill', img:'paneertikka.jpeg' },
+  { id:'f8', name:'Fish Curry', price:330, rating:4.5, category:'Seafood', img:'fishcurry.jpeg' },
+  { id:'f9', name:'Chole Bhature', price:160, rating:4.2, category:'North Indian', img:'chola.jpg' },
+  { id:'f10', name:'Chocolate Brownie', price:120, rating:4.9, category:'Dessert', img:'chocolate.jpeg' }
+];
+
+/* ---------- RENDER MENU ---------- */
+const menuList = document.getElementById('menuList');
+menuItems.forEach(item=>{
+  const div = document.createElement('div');
+  div.className = 'menu-item';
+  div.innerHTML = `
+    <img class="mi-thumb" src="${item.img}" alt="${item.name}">
+    <div class="mi-body">
+      <div class="mi-title">${item.name}</div>
+      <div class="mi-meta">${item.category} • ${item.rating} ★</div>
+      <div style="color:var(--muted);font-size:13px">Delicious & freshly prepared</div>
+    </div>
+    <div class="mi-right">
+      <div class="price">₹ ${item.price}</div>
+      <div class="rating-badge">${item.rating}</div>
+      <button class="pick-btn" data-id="${item.id}">Pick</button>
+    </div>
+  `;
+  menuList.appendChild(div);
+});
+
+/* ---------- CART STATE ---------- */
+let cart = []; // {id, name, price, qty}
+const cartItemsEl = document.getElementById('cartItems');
+const cartCountEl = document.getElementById('cartCount');
+const cartTotalEl = document.getElementById('cartTotal');
+const continueBtn = document.getElementById('continueOrderBtn');
+
+function findMenuItem(id){ return menuItems.find(m=>m.id===id); }
+
+function updateCartUI(){
+  cartItemsEl.innerHTML = '';
+  if(cart.length===0){
+    cartItemsEl.innerHTML = `<div style="color:var(--muted);padding:8px 0">Pick items from menu — they will appear here.</div>`;
+  } else {
+    cart.forEach(ci=>{
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+      row.innerHTML = `
+        <div>
+          <div class="cname">${ci.name}</div>
+          <div style="color:var(--muted);font-size:13px">${ci.qty} × ₹${ci.price}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="dec" data-id="${ci.id}">−</button>
+          <div style="min-width:28px;text-align:center">${ci.qty}</div>
+          <button class="inc" data-id="${ci.id}">+</button>
+        </div>
+      `;
+      cartItemsEl.appendChild(row);
+    });
+  }
+  cartCountEl.innerText = `${cart.reduce((s,i)=>s+i.qty,0)} items`;
+  cartTotalEl.innerText = `₹ ${cart.reduce((s,i)=>s+i.qty*i.price,0)}`;
+  continueBtn.disabled = cart.length===0;
+  // add listeners:
+  cartItemsEl.querySelectorAll('.inc').forEach(b=>b.onclick = (e)=>{
+    const id = e.currentTarget.dataset.id; changeQty(id,1);
+  });
+  cartItemsEl.querySelectorAll('.dec').forEach(b=>b.onclick = (e)=>{
+    const id = e.currentTarget.dataset.id; changeQty(id,-1);
+  });
+}
+
+function changeQty(id,delta){
+  const idx = cart.findIndex(c=>c.id===id);
+  if(idx>-1){
+    cart[idx].qty += delta;
+    if(cart[idx].qty<=0) cart.splice(idx,1);
+  }
+  // update pick button state
+  const pb = document.querySelector(`.pick-btn[data-id="${id}"]`);
+  if(!cart.some(c=>c.id===id)) pb && pb.classList.remove('picked');
+  updateCartUI();
+}
+
+/* pick button handling */
+document.querySelectorAll('.pick-btn').forEach(b=>{
+  b.onclick = function(){
+    const id = this.dataset.id;
+    const menu = findMenuItem(id);
+    const existing = cart.find(c=>c.id===id);
+    if(existing){
+      // unpick (remove)
+      cart = cart.filter(c=>c.id!==id);
+      this.classList.remove('picked');
+    } else {
+      cart.push({ id:menu.id, name:menu.name, price:menu.price, qty:1 });
+      this.classList.add('picked');
+    }
+    updateCartUI();
+  }
+});
+
+updateCartUI();
+
+/* ---------- ORDER FLOW (modal) ---------- */
+const modalBack = document.getElementById('modalBack');
+const flowModal = document.getElementById('flowModal');
+
+continueBtn.onclick = ()=> openSlotModal();
+
+/* 1) slot selection modal */
+const availableSlots = ["11:00 AM","12:00 PM","01:00 PM","02:30 PM","06:00 PM","07:00 PM","08:00 PM"];
+
+function openSlotModal(){
+  flowModal.innerHTML = `
+    <h3>Select Delivery / Pickup slot</h3>
+    <div class="slot-grid">
+      ${availableSlots.map(s=>`<div class="slot" data-slot="${s}">${s}</div>`).join('')}
+    </div>
+    <div style="margin-top:14px">
+      <button id="slotNext" class="continue-btn" disabled>Next</button>
+      <button id="slotCancel" style="margin-left:10px;padding:10px 14px;border-radius:10px;border:1px solid #eee;background:white;cursor:pointer">Cancel</button>
+    </div>
+  `;
+  modalBack.style.display = 'flex';
+  // slot click
+  flowModal.querySelectorAll('.slot').forEach(s=>{
+    s.onclick = ()=>{
+      flowModal.querySelectorAll('.slot').forEach(x=>x.classList.remove('selected'));
+      s.classList.add('selected');
+      flowModal.querySelector('#slotNext').disabled = false;
+    }
+  });
+  flowModal.querySelector('#slotCancel').onclick = closeModal;
+  flowModal.querySelector('#slotNext').onclick = openRelationModal;
+}
+
+/* 2) relation type and guest count modal */
+function openRelationModal(){
+  const selectedSlot = flowModal.querySelector('.slot.selected')?.dataset.slot;
+  if(!selectedSlot) return;
+  flowModal.innerHTML = `
+    <h3>Who is this order for?</h3>
+    <div class="rel-row">
+      <div class="rel-type" data-rel="Individual">Individual</div>
+      <div class="rel-type" data-rel="Family">Family</div>
+      <div class="rel-type" data-rel="Friends">Friends</div>
+      <div class="rel-type" data-rel="Couple">Couple</div>
+    </div>
+
+    <div id="guestWrap" style="margin-top:12px;display:none">
+      <label style="font-size:14px;color:var(--muted)">Number of guests</label>
+      <select id="guestCount" style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px">
+        ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}">${n} guest${n>1?'s':''}</option>`).join('')}
+      </select>
+    </div>
+
+    <div style="margin-top:14px">
+      <button id="relNext" class="continue-btn">Continue</button>
+      <button id="relBack" style="margin-left:10px;padding:10px 14px;border-radius:10px;border:1px solid #eee;background:white;cursor:pointer">Back</button>
+    </div>
+  `;
+
+  flowModal.querySelectorAll('.rel-type').forEach(r=>{
+    r.onclick = ()=>{
+      flowModal.querySelectorAll('.rel-type').forEach(x=>x.classList.remove('selected'));
+      r.classList.add('selected');
+      if(r.dataset.rel === 'Family') document.getElementById('guestWrap').style.display='block';
+      else document.getElementById('guestWrap').style.display='none';
+    }
+  });
+
+  // default select Individual
+  flowModal.querySelector('.rel-type[data-rel="Individual"]').classList.add('selected');
+
+  flowModal.querySelector('#relBack').onclick = openSlotModal;
+  flowModal.querySelector('#relNext').onclick = openPaymentModal;
+}
+
+/* 3) payment modal */
+function openPaymentModal(){
+  // gather selections
+  const selectedSlot = flowModal.querySelector('.slot.selected')?.dataset.slot || availableSlots[0];
+  const relTypeEl = flowModal.querySelector('.rel-type.selected');
+  const relation = relTypeEl ? relTypeEl.dataset.rel : 'Individual';
+  const guestCount = relation === 'Family' ? document.getElementById('guestCount').value : 1;
+  const orderSummary = cart.map(c=>`${c.qty}× ${c.name}`).join(', ');
+  const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+
+  flowModal.innerHTML = `
+    <h3>Confirm & Pay</h3>
+    <div style="margin:8px 0;color:var(--muted)">Slot: <strong>${selectedSlot}</strong></div>
+    <div style="margin:4px 0;color:var(--muted)">For: <strong>${relation}</strong> ${relation==='Family'?`• ${guestCount} guests`:''}</div>
+    <div style="margin:8px 0">Items: <div style="color:#333;font-weight:700">${orderSummary}</div></div>
+    <div style="margin:8px 0;font-weight:800">Amount: ₹ ${total}</div>
+
+    <div style="margin-top:12px">
+      <div style="font-weight:700;margin-bottom:8px">Pay with</div>
+      <div class="payment-options">
+        <button class="pay-btn phonepe" data-pay="PhonePe">PhonePe</button>
+        <button class="pay-btn gpay" data-pay="GooglePay">Google Pay</button>
+        <button class="pay-btn paytm" data-pay="Paytm">Paytm</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;color:var(--muted);font-size:13px">* This demo simulates payment flow — clicking a button will act like a successful payment.</div>
+    <div style="margin-top:12px"><button id="payCancel" style="padding:10px 14px;border-radius:10px;border:1px solid #eee;background:white;cursor:pointer">Cancel</button></div>
+  `;
+
+  // payment buttons
+  flowModal.querySelectorAll('.pay-btn').forEach(pb=>{
+    pb.onclick = ()=>{
+      simulatePayment(pb.dataset.pay, total, selectedSlot, relation, guestCount);
+    }
+  });
+  flowModal.querySelector('#payCancel').onclick = ()=> openRelationModal();
+}
+
+/* close modal */
+function closeModal(){ modalBack.style.display='none'; flowModal.innerHTML = ''; }
+
+/* ---------- SIMULATE PAYMENT + RESTAURANT NOTIFICATION ---------- */
+function simulatePayment(method, amount, slot, relation, guests){
+  // simulate network delay
+  flowModal.innerHTML = `<h3>Processing payment via ${method}...</h3><div style="margin-top:12px;color:var(--muted)">Please wait</div>`;
+  setTimeout(()=>{
+    // success
+    flowModal.innerHTML = `<h3>Payment Successful</h3>
+      <div style="margin-top:8px">Amount paid: ₹${amount}</div>
+      <div style="margin-top:8px">Preparing to send order to restaurant...</div>
+      <div style="margin-top:12px"><button id="toRest" class="continue-btn">Send to Restaurant</button></div>
+    `;
+    document.getElementById('toRest').onclick = ()=> {
+      // close modal
+      closeModal();
+      // show restaurant popup
+      showRestaurantPopup();
+      // show intermediate toast
+      showToast("Order request sent to restaurant");
+    };
+  },900);
+}
+
+/* ---------- RESTAURANT POPUP BEHAVIOR (simulated) ---------- */
+const restaurantPopup = document.getElementById('restaurantPopup');
+const restAcceptBtn = document.getElementById('restAcceptBtn');
+const restTrackBtn = document.getElementById('restTrackBtn');
+
+function showRestaurantPopup(){
+  restaurantPopup.style.display='block';
+}
+
+restAcceptBtn.onclick = ()=>{
+  restaurantPopup.style.display='none';
+  showToast("Your order has been placed");
+  cart = [];
+  updateCartUI();
+}
+
+restTrackBtn.onclick = ()=>{
+  restaurantPopup.style.display='none';
+  showToast("Tracking activated — restaurant is preparing your order");
+}
+
+/* tiny toast */
+const toastEl = document.getElementById('toast');
+function showToast(text, ms=3000){
+  toastEl.innerText = text;
+  toastEl.style.display='block';
+  setTimeout(()=> toastEl.style.display='none', ms);
+}
+
+/* ---------- utility: keyboard quick continue ---------- */
+document.addEventListener('keydown', e=>{
+  if((e.key === 'c' || e.key === 'C') && !continueBtn.disabled) openSlotModal();
+});
+let selectedRating = 0;
+
+// Star rating click event
+document.querySelectorAll(".star").forEach(star => {
+    star.addEventListener("click", function() {
+        selectedRating = this.getAttribute("data-val");
+
+        // Fill stars properly
+        document.querySelectorAll(".star").forEach(s => {
+            s.innerText = (s.getAttribute("data-val") <= selectedRating) ? "★" : "☆";
+            s.style.color = "#ffb400";
+        });
+    });
+});
+
+function submitReview() {
+    let name = document.getElementById("reviewName").value.trim();
+    let text = document.getElementById("reviewText").value.trim();
+
+    if (selectedRating == 0) {
+        alert("Please give a star rating!");
+        return;
+    }
+    if (name === "" || text === "") {
+        alert("Please fill name and review!");
+        return;
+    }
+
+    let reviewHTML = `
+        <div style="
+            background:#fafafa;padding:15px;border-radius:10px;
+            margin-bottom:12px;border-left:4px solid #8a2be2;">
+            
+            <strong style="font-size:16px;">${name}</strong>  
+            <span style="color:#ffb400;font-size:18px;margin-left:8px;">
+                ${"★".repeat(selectedRating)}${"☆".repeat(5-selectedRating)}
+            </span>
+            
+            <p style="opacity:0.8;margin-top:5px;">${text}</p>
+        </div>
+    `;
+
+    document.getElementById("reviewList").innerHTML += reviewHTML;
+
+    // Reset fields
+    selectedRating = 0;
+    document.querySelectorAll(".star").forEach(s => s.innerText = "☆");
+    document.getElementById("reviewName").value = "";
+    document.getElementById("reviewText").value = "";
+}
+
+</script>
+
+</body>
+</html>

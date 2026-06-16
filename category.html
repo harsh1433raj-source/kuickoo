@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KUICKO — Categories</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+:root{--muted:#666;--neon-1:#8a2be2;--neon-2:#c34bff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f6f6f6;padding-bottom:120px}
+.header{padding:16px;background:white;position:sticky;top:0;z-index:2200;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.header h2{font-size:20px}
+.container{max-width:1150px;margin:18px auto;padding:0 16px}
+.cat-grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.cat-item{width:110px;height:110px;border-radius:999px;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,0.06);cursor:pointer;border:4px solid transparent;transition:all .18s}
+.cat-item i{font-size:28px;margin-bottom:6px}
+.cat-item.active{border-color:var(--neon-1);transform:translateY(-6px)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:white;padding:12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.05)}
+.small-muted{color:var(--muted);font-size:13px}
+.back{font-size:14px;color:var(--neon-1);text-decoration:none;margin-left:6px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center;gap:12px">
+    <a class="back" href="home.html">← Home</a>
+    <h2>Categories</h2>
+  </div>
+  <div class="small-muted">Tap a category to filter</div>
+</div>
+
+<div class="container">
+  <div class="cat-grid" id="catGrid">
+    <div class="cat-item" data-cat="Burger"><i class="bi bi-basket-fill"></i><div>Burger</div></div>
+    <div class="cat-item" data-cat="Chicken"><i class="bi bi-egg-fried"></i><div>Chicken</div></div>
+    <div class="cat-item" data-cat="Rolls"><i class="bi bi-window-sidebar"></i><div>Rolls</div></div>
+    <div class="cat-item" data-cat="Fish"><i class="bi bi-file-earmark-code-fill"></i><div>Fish</div></div>
+    <div class="cat-item" data-cat="Meat"><i class="bi bi-egg-fried"></i><div>Meat</div></div>
+    <div class="cat-item" data-cat="Dessert"><i class="bi bi-gift-fill"></i><div>Dessert</div></div>
+  </div>
+
+  <div id="itemsList" class="list"></div>
+</div>
+
+<script>
+const allItems = [
+  {name:"Burger King Meal", category:"Burger", price:"₹220", img:"desifood.jpg"},
+  {name:"Cheesy Roll", category:"Rolls", price:"₹140", img:"desifood2.jpg"},
+  {name:"Crispy Chicken", category:"Chicken", price:"₹320", img:"desifood3.jpg"},
+  {name:"Grilled Fish", category:"Fish", price:"₹400", img:"desifood4.jpg"},
+  {name:"Lamb Roast", category:"Meat", price:"₹600", img:"lamb.jpeg"},
+  {name:"Paneer Roll", category:"Rolls", price:"₹180", img:"paneertikka.jpeg"},
+  {name:"Fish Fry", category:"Fish", price:"₹350", img:"fishcurry.jpeg"},
+  {name:"Chicken Tikka", category:"Chicken", price:"₹280", img:"chickentikka.jpeg"},
+  {name:"Spicy Meat Platter", category:"Meat", price:"₹750", img:"spicymeat.jpeg"}
+];
+
+const catItems = document.querySelectorAll('.cat-item');
+const listEl = document.getElementById('itemsList');
+
+function renderList(items){
+  listEl.innerHTML = items.map(it=>`
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:center">
+        <img src="${it.img}" style="width:84px;height:64px;object-fit:cover;border-radius:8px">
+        <div>
+          <div style="font-weight:700">${it.name}</div>
+          <div class="small-muted">${it.category} • ${it.price}</div>
+        </div>
+        <div style="margin-left:auto"><button onclick="window.location.href='trackorder.html'" style="padding:8px 10px;border-radius:8px;border:none;background:#8a2be2;color:white;cursor:pointer">Order</button></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// initial render all
+renderList(allItems);
+
+// category click
+catItems.forEach(ci=>{
+  ci.onclick = ()=>{
+    catItems.forEach(x=>x.classList.remove('active'));
+    ci.classList.add('active');
+    const cat = ci.dataset.cat;
+    const filtered = allItems.filter(i=>i.category.toLowerCase()===cat.toLowerCase());
+    if(filtered.length===0) {
+      renderList(allItems);
+    } else renderList(filtered);
+  }
+});
+
+// if url param ?cat= exists, auto-select
+const params = new URLSearchParams(location.search);
+const paramCat = params.get('cat');
+if(paramCat){
+  const el = [...catItems].find(c=>c.dataset.cat.toLowerCase()===paramCat.toLowerCase());
+  if(el) el.click();
+}
+</script>
+
+</body>
+</html>
